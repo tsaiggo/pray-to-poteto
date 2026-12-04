@@ -1,0 +1,19 @@
+{
+  "name": "pray-to-poteto",
+  "version": "0.1.0",
+  "description": "Delusional prompts, grounded verification. A playful-yet-rigorous plugin inspired by @poteto: 100x speedups, Thanos-style pruning, bug-to-property-test conversion, and implicit invariant hunting.",
+  "author": {
+    "name": "tsaiggo"
+  },
+  "homepage": "https://github.com/tsaiggo/pray-to-poteto",
+  "repository": "https://github.com/tsaiggo/pray-to-poteto",
+  "license": "MIT",
+  "keywords": [
+    "pray-to-poteto",
+    "poteto",
+    "performance",
+    "refactoring",
+    "property-based-testing",
+    "invariants"
+  ]
+}
