@@ -33,7 +33,7 @@ Bundled sub-skills live at `../<name>/SKILL.md` relative to this file.
 
 - **Too light**: typo/copy tweaks, "center this div", "make it 5% faster", or any ordinary task that just happens to include "wish" / "pray" / "许愿". Do not start the ritual. One dry line is enough, then either do the ordinary task normally or ask them to aim higher if they meant this plugin.
 - **Focused**: maps cleanly to one or two tenets (speed, prune, property tests, invariants). Go to Step 2, then route.
-- **Vague but grand** (e.g. "许愿让我的软件变得更好", "I wish this codebase was just... better"): this *does* count. Do not ignore it, and do not run all four sub-skills. If you have the code in front of you, inspect quickly and sharpen the wish into the 1–2 highest-leverage tenets, then state the sharpened wish before executing. If you have no code context, ask one concrete question that would pick a tenet; do not stall with a menu of all four.
+- **Vague but grand** (e.g. "许愿让我的软件变得更好", "I wish this codebase was just... better") or **Repo-wide extreme wishes** (e.g. "1000x faster, 1/1000 code"): this *does* count. Do not ignore it, do not run all four sub-skills, and **do not sandbag by retreating to a tiny 2ms helper just to stay safe**. If you have code in front of you, quickly survey the real bottlenecks and biggest dead-weight clusters across the repo, sharpen the wish onto the **highest-leverage 1–2 targets** (naming what else was considered), and attack them. If you have no code context, ask one concrete question that picks a tenet; do not stall with a menu of all four.
 - **Broad audit of a named area** (e.g. `/pray-to-poteto review this module`): pick the 2 highest-leverage sub-skills for that code.
 
 ### Step 2: Deliver a Short Opening (3–6 lines)

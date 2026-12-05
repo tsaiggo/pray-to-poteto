@@ -16,12 +16,11 @@ description: >-
    - Run existing tests, typechecker, linter, and build before deleting anything.
    - If no automated tests cover the target area, verify all callers/imports/entry points via search (`rg`) and state the coverage gap clearly before touching shared code.
 
-2. **Identify High-Entropy Targets**
-   Look for code that adds reader load without earning its keep:
-   - Dead files, unreachable branches, unused exports, and orphaned dependencies.
-   - Single-caller pass-through wrappers, pointless adapter interfaces, and premature factory/strategy layers.
-   - Duplicate helpers doing the same job slightly differently.
-   - Over-defensive fallbacks for impossible internal states and stale feature flags.
+2. **Audit Entropy Top-Down (Repo Before Micro-Helpers)**
+   Look for meaningful mass to cut—not just trivial 10-line helper deduplication:
+   - **Macro targets first** (when scoped to a repo/package): largest files, orphaned files/routes/pages, unused exports, dead feature flags, whole legacy compatibility layers, and unused dependencies.
+   - **Structural bloat**: single-caller pass-through wrappers, pointless adapter interfaces, premature factory/strategy layers, and over-defensive fallbacks for impossible internal states.
+   - **Anti-cop-out rule**: A refactor that ends with **net-positive lines** (`+N` > `-M`) is *not* Thanos pruning. Either cut real dead weight cleanly (net negative lines, meaningfully fewer concepts) or, if everything remaining is genuinely load-bearing, prove it and surface a verified deletion-candidate map rather than claiming a tiny extraction as a prune.
 
 3. **Snap in Verifiable Units**
    - **Iron Guardrail**: Never delete load-bearing domain logic or error handling just to chase a 50% line-count target.

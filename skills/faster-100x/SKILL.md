@@ -12,9 +12,10 @@ Aim for **order-of-magnitude** speedups ($10\times$–$100\times$), never cosmet
 
 ## Steps
 
-1. **Establish a Baseline Before Editing**
-   - Identify the hot path and what actually dominates runtime (CPU, memory allocation, DB round-trips, network I/O, serialization, or UI re-renders).
-   - If a benchmark, test, or profiler command can be run, run it first and record the baseline numbers. Never guess timings.
+1. **Establish a Repo-Wide Baseline First (No Sandbagging)**
+   - For a repo/service-level wish, survey where real time goes across the stack (startup, build, DB/disk I/O, serial network awaits, full-payload parsing, heavy UI renders, hot loops) and rank the **Top 3 bottlenecks** before picking a target.
+   - **Do not hide in a 2ms pure function** just because it is easy to microbenchmark. Attack the highest-leverage local bottleneck that actually moves real latency, throughput, startup, or build time.
+   - Run a benchmark, timing check, or profiler first and record exact baseline numbers. Never guess timings.
 
 2. **Hunt Order-of-Magnitude Bottlenecks**
    Check in priority order:
