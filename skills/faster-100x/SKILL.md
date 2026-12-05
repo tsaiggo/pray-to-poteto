@@ -12,9 +12,10 @@ Aim for **order-of-magnitude** speedups ($10\times$–$100\times$), never cosmet
 
 ## Steps
 
-1. **Establish a Repo-Wide Baseline First (No Sandbagging)**
-   - For a repo/service-level wish, survey where real time goes across the stack (startup, build, DB/disk I/O, serial network awaits, full-payload parsing, heavy UI renders, hot loops) and rank the **Top 3 bottlenecks** before picking a target.
-   - **Do not hide in a 2ms pure function** just because it is easy to microbenchmark. Attack the highest-leverage local bottleneck that actually moves real latency, throughput, startup, or build time.
+1. **Establish a Repo-Wide Baseline First (Attack Rank #1, Not Rank #3)**
+   - For a repo/service-level wish, survey where real time goes across the stack (startup, build, DB/disk I/O, serial awaits in loops, per-item model/API calls, full-payload parsing, heavy UI renders) and rank the **Top 3 bottlenecks** before picking a target.
+   - **No retreating to safe side-quests**: Do not spot a serial I/O, `fsync`, DB N+1, or per-item inference bottleneck as #1/#2, wave it away as "risky/architectural," and go rewrite a string helper at #3. **Attack Rank #1** (batching, bounded concurrency, caching, algorithmic cut) while preserving ordering, crash-recovery, and correctness invariants under tests.
+   - Only skip Rank #1 if an empirical check proves an unbreakable external wall (API rate limit, external RTT, hardware limit).
    - Run a benchmark, timing check, or profiler first and record exact baseline numbers. Never guess timings.
 
 2. **Hunt Order-of-Magnitude Bottlenecks**
